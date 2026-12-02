@@ -58,7 +58,7 @@ export default function MobilePage() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <TrackedAnchor
-                href={TALKIE_PHONE_APP.appStoreUrl}
+                href={TALKIE_PHONE_APP.installUrl}
                 event={{ type: 'appStore', source: 'mobile_hero' }}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -143,7 +143,7 @@ export default function MobilePage() {
             </div>
 
             <TrackedAnchor
-              href={TALKIE_PHONE_APP.appStoreUrl}
+              href={TALKIE_PHONE_APP.installUrl}
               event={{ type: 'appStore', source: 'mobile_hero_qr' }}
               target="_blank"
               rel="noopener noreferrer"

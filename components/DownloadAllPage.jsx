@@ -11,7 +11,7 @@ import CopyCommand from './CopyCommand'
 import PackageManagerTabs from './PackageManagerTabs'
 import QRExpand from './QRExpand'
 import TrackedAnchor from './TrackedAnchor'
-import { TALKIE_MAC_OFFER, TALKIE_PHONE_APP } from '../shared/config/product-links'
+import { MAC_DOWNLOAD_URL, TALKIE_MAC_OFFER, TALKIE_PHONE_APP } from '../shared/config/product-links'
 
 /**
  * v2 DownloadAllPage — body of /downloads. All-platforms, all-channels view.
@@ -33,8 +33,6 @@ import { TALKIE_MAC_OFFER, TALKIE_PHONE_APP } from '../shared/config/product-lin
  * Tailwind config does not yet expose (--trace-glow + color-mix gradients).
  */
 
-const DMG_URL =
-  'https://github.com/arach/usetalkie.com/releases/latest/download/Talkie.dmg'
 const CLI_INSTALL_CMD = 'curl -fsSL go.usetalkie.com/install | bash'
 const CLI_ONLY_CMD = 'bun add -g @talkie/cli'
 
@@ -210,7 +208,7 @@ export default function DownloadAllPage() {
                     · OR · DIRECT DMG
                   </p>
                   <TrackedAnchor
-                    href={DMG_URL}
+                    href={MAC_DOWNLOAD_URL}
                     event={{ type: 'download', release: 'latest', source: 'v2_downloads_page' }}
                     className="group/btn mt-3 inline-flex w-full items-center justify-center gap-2.5 rounded-sm border border-edge bg-canvas-alt px-4 py-2.5 text-[10px] uppercase tracking-[0.11em] text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-amber/60 hover:text-amber"
                   >
@@ -257,7 +255,7 @@ export default function DownloadAllPage() {
                     · PRIMARY · APP STORE
                   </p>
                   <TrackedAnchor
-                    href={TALKIE_PHONE_APP.appStoreUrl}
+                    href={TALKIE_PHONE_APP.installUrl}
                     event={{ type: 'appStore', source: 'v2_downloads_page' }}
                     target="_blank"
                     rel="noopener noreferrer"

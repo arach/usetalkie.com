@@ -144,7 +144,7 @@ const DEVICES = [
       eyebrow: 'INSTALL · iPHONE',
       title: 'Get Talkie for iPhone',
       meta: 'iOS 26+',
-      href: TALKIE_PHONE_APP.appStoreUrl,
+      href: TALKIE_PHONE_APP.installUrl,
       Icon: QrCode,
     },
     screenshot: {

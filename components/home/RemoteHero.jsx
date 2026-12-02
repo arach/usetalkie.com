@@ -193,7 +193,7 @@ function AppStoreAccess({ tabIndex }) {
   return (
     <>
       <a
-        href={TALKIE_PHONE_APP.appStoreUrl}
+        href={TALKIE_PHONE_APP.installUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Scan the QR code to open Talkie in the App Store"
@@ -218,7 +218,7 @@ function AppStoreAccess({ tabIndex }) {
       </a>
 
       <a
-        href={TALKIE_PHONE_APP.appStoreUrl}
+        href={TALKIE_PHONE_APP.installUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open Talkie in the App Store"

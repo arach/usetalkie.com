@@ -117,7 +117,7 @@ export default function ThankYouPage() {
               <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
             </a>
             <a
-              href={TALKIE_PHONE_APP.appStoreUrl}
+              href={TALKIE_PHONE_APP.installUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex flex-1 items-center justify-center gap-2 rounded-sm border border-edge-dim px-4 py-3 font-mono text-[10px] uppercase tracking-[0.24em] text-ink-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-amber/50 hover:text-amber"

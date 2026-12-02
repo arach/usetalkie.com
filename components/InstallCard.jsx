@@ -192,7 +192,7 @@ export default function InstallCard() {
             </span>
           </button>
           <a
-            href={TALKIE_PHONE_APP.appStoreUrl}
+            href={TALKIE_PHONE_APP.installUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col leading-tight"

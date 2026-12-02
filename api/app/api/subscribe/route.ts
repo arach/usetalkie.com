@@ -2,42 +2,18 @@ import { NextRequest, NextResponse } from 'next/server'
 import { waitUntil } from '@vercel/functions'
 import { db } from '@/lib/db'
 import { contacts } from '@/lib/db/schema'
-import { eq } from 'drizzle-orm'
-import { addToAudience, sendWelcomeSequence } from '@/lib/emails/service'
+import { DOWNLOAD_CONTACT_SOURCE } from '@/lib/download-contact'
+import { and, eq } from 'drizzle-orm'
+import { createSubmissionLimit } from '@/lib/submission-limit'
 
-// Simple in-memory rate limiting
-const submissions = new Map<string, { count: number; firstSubmission: number }>()
-const RATE_LIMIT_WINDOW = 60 * 1000 // 1 minute
-const MAX_SUBMISSIONS_PER_IP = 3
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now()
-  const record = submissions.get(ip)
-
-  if (!record) {
-    submissions.set(ip, { count: 1, firstSubmission: now })
-    return false
-  }
-
-  if (now - record.firstSubmission > RATE_LIMIT_WINDOW) {
-    submissions.set(ip, { count: 1, firstSubmission: now })
-    return false
-  }
-
-  record.count++
-  return record.count > MAX_SUBMISSIONS_PER_IP
-}
+const isRateLimited = createSubmissionLimit(3)
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
 
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0] ||
-             request.headers.get('x-real-ip') ||
-             'unknown'
-
-  if (isRateLimited(ip)) {
+  if (isRateLimited(request)) {
     return NextResponse.json(
       { error: 'Too many requests. Please try again later.' },
       { status: 429 }
@@ -66,24 +42,35 @@ export async function POST(request: NextRequest) {
 
     const cleanEmail = email.toLowerCase().trim()
 
-    // Only the request that creates the contact starts a welcome sequence.
-    const inserted = await db.insert(contacts).values({
+    // A download contact can opt in later. Only one concurrent signup may claim it.
+    const source = referralSource && referralSource !== DOWNLOAD_CONTACT_SOURCE ? referralSource : 'direct'
+    const signup = await db.insert(contacts).values({
       email: cleanEmail,
       status: 'contact',
       useCase: useCase || null,
-      source: referralSource || 'direct',
+      source,
       utmSource: utm?.utm_source || null,
       utmMedium: utm?.utm_medium || null,
       utmCampaign: utm?.utm_campaign || null,
-    }).onConflictDoNothing({ target: contacts.email }).returning()
-    const isNew = inserted.length > 0
-    if (!isNew) {
+    }).onConflictDoUpdate({
+      target: contacts.email,
+      set: {
+        source,
+        useCase: useCase || undefined,
+        utmSource: utm?.utm_source,
+        utmMedium: utm?.utm_medium,
+        utmCampaign: utm?.utm_campaign,
+      },
+      setWhere: and(eq(contacts.source, DOWNLOAD_CONTACT_SOURCE), eq(contacts.emailUnsubscribed, false)),
+    }).returning()
+    const firstSignup = signup.length > 0
+    if (!firstSignup) {
       // Update use_case, source, and UTM if not already set
       await db
         .update(contacts)
         .set({
           useCase: useCase || undefined,
-          source: referralSource || undefined,
+          source: referralSource ? source : undefined,
           utmSource: utm?.utm_source || undefined,
           utmMedium: utm?.utm_medium || undefined,
           utmCampaign: utm?.utm_campaign || undefined,
@@ -91,9 +78,10 @@ export async function POST(request: NextRequest) {
         .where(eq(contacts.email, cleanEmail))
     }
 
-    // Sync to Resend and send emails (only for new contacts)
+    // Sync to Resend and send emails (only for the first signup)
     let emailSent = false
-    if (process.env.RESEND_API_KEY && isNew) {
+    if (process.env.RESEND_API_KEY && firstSignup) {
+      const { addToAudience, sendWelcomeSequence } = await import('@/lib/emails/service')
       emailSent = true
 
       // Add to Resend audience

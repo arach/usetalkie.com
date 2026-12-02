@@ -169,7 +169,7 @@ const SITE_SCHEMA = {
       applicationCategory: 'ProductivityApplication',
       operatingSystem: 'iOS, watchOS',
       url: 'https://usetalkie.com/mobile/',
-      downloadUrl: TALKIE_PHONE_APP.appStoreUrl,
+      downloadUrl: TALKIE_PHONE_APP.installUrl,
       isAccessibleForFree: true,
       offers: {
         '@type': 'Offer',

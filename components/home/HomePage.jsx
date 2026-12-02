@@ -172,7 +172,7 @@ export default function HomePage() {
             <h2>Capture it.<br />Even away from<br />{' '}the <em>keyboard</em>.</h2>
             <p>Record a memo on iPhone or Apple Watch. Keep the transcript, add context, and return to it on Mac.</p>
             <div className={styles.mobileActions}>
-              <a href={TALKIE_PHONE_APP.appStoreUrl} className={styles.primary}>Get Talkie for iPhone <ArrowRight size={16} /></a>
+              <a href={TALKIE_PHONE_APP.installUrl} className={styles.primary}>Get Talkie for iPhone <ArrowRight size={16} /></a>
               <Link href="/mobile" className={styles.mobileMore}>Explore mobile capture <ArrowRight size={15} /></Link>
             </div>
             <p className={styles.mobileDevices}>

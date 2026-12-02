@@ -395,7 +395,7 @@ function SimpleProductHero({ openMacGallery, openPhoneGallery }) {
             Download for Mac
           </Link>
           <Link
-            href={TALKIE_PHONE_APP.appStoreUrl}
+            href={TALKIE_PHONE_APP.installUrl}
             className="inline-flex h-12 items-center gap-2 rounded-xl border border-zinc-300 bg-white/70 px-6 text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-800 transition-colors hover:bg-white dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:bg-zinc-900"
           >
             <Smartphone className="h-4 w-4" />
@@ -1187,7 +1187,7 @@ export default function LandingPage({ simplifiedHero = false }) {
                   Download for Mac
                 </Link>
                 <a
-                  href={TALKIE_PHONE_APP.appStoreUrl}
+                  href={TALKIE_PHONE_APP.installUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                     className="inline-flex h-12 items-center gap-2 rounded-xl border border-[var(--ed-line)] bg-[var(--ed-paper)] px-6 text-[13px] font-semibold tracking-[0.01em] text-[var(--ed-ink)] transition-colors hover:border-[var(--ed-accent-line)] hover:text-[var(--ed-accent)]"
@@ -1419,7 +1419,7 @@ export default function LandingPage({ simplifiedHero = false }) {
               />
             </div>
             <a
-              href={TALKIE_PHONE_APP.appStoreUrl}
+              href={TALKIE_PHONE_APP.installUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white/20"

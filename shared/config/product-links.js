@@ -4,10 +4,13 @@
  * Keep store identities here so CTAs, QR codes, and redirect routes cannot
  * drift onto retired listings independently.
  */
+const downloadService = process.env.NEXT_PUBLIC_TALKIE_DOWNLOAD_BASE_URL || 'https://app.usetalkie.com'
+export const MAC_DOWNLOAD_URL = new URL('/get/mac', downloadService).href
+
 export const TALKIE_PHONE_APP = Object.freeze({
   name: 'Talkie Phone',
   appStoreId: '6772218709',
-  appStoreUrl: 'https://apps.apple.com/us/app/talkie-phone/id6772218709',
+  installUrl: new URL('/get/ios', downloadService).href,
   displayPrice: 'Free',
 })
 

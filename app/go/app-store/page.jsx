@@ -14,7 +14,7 @@ export default function AppStoreRedirect() {
 
     // Small delay to let the analytics event fire before redirecting
     const timeout = setTimeout(() => {
-      window.location.replace(TALKIE_PHONE_APP.appStoreUrl)
+      window.location.replace(TALKIE_PHONE_APP.installUrl)
     }, 150)
 
     return () => clearTimeout(timeout)
@@ -23,9 +23,9 @@ export default function AppStoreRedirect() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-black text-white">
       <div className="text-center">
-        <p className="text-lg text-neutral-400">Redirecting to the App Store...</p>
+        <p className="text-lg text-neutral-400">Opening the Talkie download page…</p>
         <a
-          href={TALKIE_PHONE_APP.appStoreUrl}
+          href={TALKIE_PHONE_APP.installUrl}
           className="mt-4 inline-block text-sm text-neutral-500 underline"
         >
           Click here if not redirected

@@ -7,7 +7,7 @@ import {
   Waves,
 } from 'lucide-react'
 import CopyCommand from './CopyCommand'
-import { TALKIE_MAC_OFFER } from '../shared/config/product-links'
+import { MAC_DOWNLOAD_URL, TALKIE_MAC_OFFER } from '../shared/config/product-links'
 
 /**
  * v2 DownloadPage — body of /download (and /dl, which renders the
@@ -26,9 +26,6 @@ import { TALKIE_MAC_OFFER } from '../shared/config/product-links'
  * Tailwind config does not yet expose (--trace-glow + color-mix gradients).
  */
 
-const DMG_URL =
-  'https://github.com/arach/usetalkie.com/releases/latest/download/Talkie.dmg'
-const DMG_DISPLAY = 'github.com/arach/usetalkie.com/releases/.../Talkie.dmg'
 const CLI_INSTALL_CMD = 'curl -fsSL go.usetalkie.com/install | bash'
 
 function Graticule({ opacity = 0.3 }) {
@@ -130,7 +127,7 @@ export default function DownloadPage() {
                   · PRIMARY · SIGNED DMG
                 </p>
                 <a
-                  href={DMG_URL}
+                  href={MAC_DOWNLOAD_URL}
                   className="group/btn mt-3 inline-flex w-full items-center justify-center gap-3 rounded-sm border border-trace px-5 py-3.5 text-[11px] uppercase tracking-[0.26em] text-trace transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_22px_-6px_var(--trace-glow)]"
                   style={{
                     background:
@@ -151,13 +148,13 @@ export default function DownloadPage() {
                 </p>
                 <div className="mt-3 flex items-center gap-2">
                   <a
-                    href={DMG_URL}
+                    href={MAC_DOWNLOAD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block flex-1 truncate rounded-sm border border-edge-dim bg-canvas-alt px-3 py-2.5 font-mono text-[12px] text-trace transition-colors duration-200 hover:border-amber/60 hover:text-amber"
-                    title={DMG_URL}
+                    title={MAC_DOWNLOAD_URL}
                   >
-                    {DMG_DISPLAY}
+                    {MAC_DOWNLOAD_URL.replace(/^https?:\/\//, '')}
                   </a>
                 </div>
               </div>
