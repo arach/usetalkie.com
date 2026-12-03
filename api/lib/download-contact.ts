@@ -3,14 +3,14 @@ export const DOWNLOAD_CONTACT_SOURCE = 'website-download'
 
 export const downloadPlatforms = {
   mac: {
-    introduction: 'Thanks for trying Talkie. Here’s your copy for Mac.',
+    introduction: 'Thanks for trying Talkie. Open this email on your Mac when you’re ready to install.',
     instructions: 'Open the disk image on your Mac, then drag Talkie into Applications.',
     subject: 'Your Talkie for Mac download',
     label: 'Download Talkie for Mac',
     destination: process.env.TALKIE_MAC_DOWNLOAD_URL || 'https://github.com/arach/usetalkie.com/releases/latest/download/Talkie.dmg',
   },
   ios: {
-    introduction: 'Thanks for trying Talkie. Here’s the App Store link for your iPhone.',
+    introduction: 'Thanks for trying Talkie. You can get the app on your iPhone using the link below.',
     instructions: 'Open the link on your iPhone and tap Get in the App Store.',
     subject: 'Your Talkie for iPhone download link',
     label: 'Get Talkie on the App Store',
