@@ -1,4 +1,4 @@
-import { downloadSignature, renderDownloadHtml } from './download-html'
+import { downloadSignature, renderDownloadHtml, replyInvitation } from './download-html'
 import { downloadPlatforms, type DownloadPlatform } from '../download-contact'
 
 const IOS_INSTALL_URL = 'https://www.talkie.to/install'
@@ -285,7 +285,7 @@ const welcomeLegacyTemplate: EmailTemplate = {
 const homebrewCommand = 'brew install --cask arach/talkie/talkie'
 
 export function downloadTemplate(platform: DownloadPlatform, destination = downloadPlatforms[platform].destination): EmailTemplate {
-  const { subject, heading, instructions, label } = downloadPlatforms[platform]
+  const { subject, introduction, instructions, label } = downloadPlatforms[platform]
   const command = platform === 'homebrew' ? homebrewCommand : ''
   const href = new URL(destination).href.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 
@@ -295,10 +295,11 @@ export function downloadTemplate(platform: DownloadPlatform, destination = downl
     description: instructions,
     subject,
     variables: [],
-    renderHtml: () => renderDownloadHtml({ platform, subject, heading, instructions, command, href, label, icon: ICON_URL }),
+    renderHtml: () => renderDownloadHtml({ subject, introduction, instructions, command, href, label }),
     renderText: () => [
-      heading, instructions, command, label + '\n' + destination,
-      'Questions or feedback? Just reply to this email.',
+      'Hi there,', introduction,
+      ...(command ? [instructions, command, label + '\n' + destination] : [label + '\n' + destination, instructions]),
+      replyInvitation,
       downloadSignature + '\nhttps://talkie.to',
     ].filter(Boolean).join('\n\n'),
   }
