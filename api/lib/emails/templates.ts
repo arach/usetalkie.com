@@ -295,7 +295,7 @@ export function downloadTemplate(platform: DownloadPlatform, destination = downl
     description: instructions,
     subject,
     variables: [],
-    renderHtml: () => renderDownloadHtml({ platform, subject, heading, instructions, command, href, label }),
+    renderHtml: () => renderDownloadHtml({ platform, subject, instructions, command, href, label }),
     renderText: () => [
       heading, instructions, command, label + '\n' + destination,
       'Questions or feedback? Just reply to this email.',
