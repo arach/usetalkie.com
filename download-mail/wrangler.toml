@@ -1,0 +1,17 @@
+name = "talkie-download-mail"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["downloads@talkie.to"]
+
+[[durable_objects.bindings]]
+name = "DELIVERIES"
+class_name = "DownloadDelivery"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DownloadDelivery"]

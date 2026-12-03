@@ -1,3 +1,5 @@
+import { downloadPlatforms, type DownloadPlatform } from '../download-contact'
+
 const IOS_INSTALL_URL = 'https://www.talkie.to/install'
 const MAC_DOWNLOAD_URL = 'https://www.talkie.to/download'
 const QR_IMAGE_URL = 'https://www.talkie.to/images/install-qr.svg'
@@ -16,13 +18,13 @@ export interface EmailTemplate {
 // Shared mono style string for reuse
 const mono = "font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace"
 
-function emailShell(body: string) {
+function emailShell(body: string, title = 'Welcome to Talkie', domain = 'usetalkie.com') {
   return `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to Talkie</title>
+  <title>${title}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0a0a0a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0a0a0a; padding: 40px 20px;">
@@ -40,7 +42,7 @@ function emailShell(body: string) {
           <tr>
             <td style="padding: 28px 32px 32px;">
 ${body}
-              <p style="margin: 24px 0 0; color: #555; font-size: 13px; line-height: 1.6;">
+              <p style="margin: 24px 0 0; color: #aaa; font-size: 13px; line-height: 1.6;">
                 Questions or feedback? Just reply to this email - I read everything.
               </p>
             </td>
@@ -48,11 +50,11 @@ ${body}
           <!-- Footer -->
           <tr>
             <td style="padding: 20px 32px; border-top: 1px solid #222; text-align: center;">
-              <p style="margin: 0 0 6px; color: #555; font-size: 12px;">
+              <p style="margin: 0 0 6px; color: #aaa; font-size: 12px;">
                 Arach, Founder of Talkie
               </p>
               <p style="margin: 0;">
-                <a href="https://usetalkie.com" style="color: #10b981; text-decoration: none; ${mono}; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">usetalkie.com</a>
+                <a href="https://${domain}" style="color: #10b981; text-decoration: none; ${mono}; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">${domain}</a>
               </p>
             </td>
           </tr>
@@ -279,7 +281,38 @@ const welcomeLegacyTemplate: EmailTemplate = {
   description: 'Default welcome email - same as iOS variant. Used when platform is not specified.',
 }
 
+const homebrewCommand = 'brew install --cask arach/talkie/talkie'
+
+export function downloadTemplate(platform: DownloadPlatform, destination = downloadPlatforms[platform].destination): EmailTemplate {
+  const { subject, heading, instructions, label } = downloadPlatforms[platform]
+  const command = platform === 'homebrew' ? homebrewCommand : ''
+  const href = new URL(destination).href.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+
+  return {
+    slug: `download-${platform}`,
+    name: subject,
+    description: instructions,
+    subject,
+    variables: [],
+    renderHtml: () => emailShell(`
+              <h2 style="margin: 0 0 12px; color: #fff; font-size: 23px; line-height: 1.25;">${heading}</h2>
+              <p style="margin: 0 0 24px; color: #bbb; font-size: 15px; line-height: 1.6;">${instructions}</p>
+              ${command ? `<p style="margin: 0 0 20px; padding: 12px; background-color: #202020; color: #fff; line-height: 1.6;"><code>${command}</code></p>` : ''}
+              ${ctaButton(href, label)}
+`, subject, 'talkie.to'),
+    renderText: () => [
+      heading, instructions, command, label + '\n' + destination,
+      'Questions or feedback? Just reply to this email.',
+      'Arach, Founder of Talkie\nhttps://talkie.to',
+    ].filter(Boolean).join('\n\n'),
+  }
+}
+
 export const templates: EmailTemplate[] = [
+  downloadTemplate('mac'),
+  downloadTemplate('ios'),
+  downloadTemplate('homebrew'),
+  downloadTemplate('testflight'),
   welcomeLegacyTemplate,
   welcomeIosTemplate,
   welcomeMacTemplate,

@@ -93,3 +93,14 @@ Set in Vercel dashboard:
 ## CORS
 
 Mockup API allows all origins (`*`) for iOS Shortcut compatibility.
+
+### Download email
+
+The public download form posts to `/get/[platform]`. After saving the contact,
+the API calls the `talkie-download-mail` Worker with `DOWNLOAD_MAIL_SECRET`.
+Set this shared secret in the Vercel project and as a Wrangler secret on the
+Worker. For local development, inject it into the API process.
+
+The Worker renders the selected template and uses its Cloudflare Email Sending
+binding to send from `downloads@talkie.to`. To deploy the Worker from the
+repository root, run `wrangler deploy --config download-mail/wrangler.toml`.

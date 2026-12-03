@@ -1,8 +1,27 @@
 import { Resend } from 'resend'
+import { downloadPlatforms, type DownloadPlatform } from '../download-contact'
 import { getTemplate } from './templates'
 import { EMAIL_CONFIG, getWelcomeTemplateSlug } from './config'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+function emailClient() {
+  return new Resend(process.env.RESEND_API_KEY)
+}
+
+const downloadMailEndpoint = 'https://talkie-download-mail.arach.workers.dev/download'
+
+export async function sendDownloadLink(email: string, platform: DownloadPlatform) {
+  const secret = process.env.DOWNLOAD_MAIL_SECRET
+  if (!secret) throw new Error('Cloudflare download email is not configured')
+  const response = await fetch(downloadMailEndpoint, {
+    method: 'POST',
+    headers: { authorization: 'Bearer ' + secret, 'content-type': 'application/json' },
+    body: JSON.stringify({ email, platform, destination: downloadPlatforms[platform].destination }),
+    redirect: 'error',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(25_000),
+  })
+  if (response.status !== 204) throw new Error('Cloudflare did not accept the download email')
+}
 
 export interface SendWelcomeEmailParams {
   email: string
@@ -22,7 +41,7 @@ export async function sendWelcomeEmail({ email, useCase }: SendWelcomeEmailParam
   const templateSlug = getWelcomeTemplateSlug(useCase)
   const template = getTemplate(templateSlug) || getTemplate('welcome')!
 
-  const { error } = await resend.emails.send({
+  const { error } = await emailClient().emails.send({
     from: EMAIL_CONFIG.from,
     to: email,
     bcc: EMAIL_CONFIG.bcc,
@@ -47,7 +66,7 @@ export async function sendFollowUpEmail({ email, scheduledAt }: SendFollowUpEmai
     return
   }
 
-  const { error } = await resend.emails.send({
+  const { error } = await emailClient().emails.send({
     from: EMAIL_CONFIG.from,
     to: email,
     subject: template.subject,
@@ -73,7 +92,7 @@ export async function addToAudience(email: string): Promise<string | null> {
   }
 
   try {
-    const result = await resend.contacts.create({
+    const result = await emailClient().contacts.create({
       email,
       audienceId,
       unsubscribed: false,
