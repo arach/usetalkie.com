@@ -9,6 +9,8 @@ const isPublicRoute = createRouteMatcher([
   '/api/subscribe(.*)',
   '/api/intent',
   '/get/:platform',
+  '/preview',
+  '/preview/(.*)',
   '/dl',
   '/install',
   '/api/updates(.*)',
