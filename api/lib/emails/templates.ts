@@ -1,4 +1,4 @@
-import { renderDownloadHtml } from './download-html'
+import { downloadSignature, renderDownloadHtml } from './download-html'
 import { downloadPlatforms, type DownloadPlatform } from '../download-contact'
 
 const IOS_INSTALL_URL = 'https://www.talkie.to/install'
@@ -299,7 +299,7 @@ export function downloadTemplate(platform: DownloadPlatform, destination = downl
     renderText: () => [
       heading, instructions, command, label + '\n' + destination,
       'Questions or feedback? Just reply to this email.',
-      'Arach, Founder of Talkie\nhttps://talkie.to',
+      downloadSignature + '\nhttps://talkie.to',
     ].filter(Boolean).join('\n\n'),
   }
 }
