@@ -1,3 +1,4 @@
+import { renderDownloadHtml } from './download-html'
 import { downloadPlatforms, type DownloadPlatform } from '../download-contact'
 
 const IOS_INSTALL_URL = 'https://www.talkie.to/install'
@@ -294,12 +295,7 @@ export function downloadTemplate(platform: DownloadPlatform, destination = downl
     description: instructions,
     subject,
     variables: [],
-    renderHtml: () => emailShell(`
-              <h2 style="margin: 0 0 12px; color: #fff; font-size: 23px; line-height: 1.25;">${heading}</h2>
-              <p style="margin: 0 0 24px; color: #bbb; font-size: 15px; line-height: 1.6;">${instructions}</p>
-              ${command ? `<p style="margin: 0 0 20px; padding: 12px; background-color: #202020; color: #fff; line-height: 1.6;"><code>${command}</code></p>` : ''}
-              ${ctaButton(href, label)}
-`, subject, 'talkie.to'),
+    renderHtml: () => renderDownloadHtml({ platform, subject, heading, instructions, command, href, label }),
     renderText: () => [
       heading, instructions, command, label + '\n' + destination,
       'Questions or feedback? Just reply to this email.',
